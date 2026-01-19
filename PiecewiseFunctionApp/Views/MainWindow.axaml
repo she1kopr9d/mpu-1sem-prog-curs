@@ -1,0 +1,188 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:PiecewiseFunctionApp.ViewModels"
+        xmlns:controls="using:PiecewiseFunctionApp.Controls"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="650"
+        x:Class="PiecewiseFunctionApp.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        x:Name="Root"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Курсовая работа. Коноплёв А.П. 251-361">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="*,Auto" Margin="14">
+
+        <!-- 4 экрана (без TabControl): показываем нужную панель по PageIndex -->
+        <Grid>
+            <!-- Экран 1: титульный -->
+            <Grid IsVisible="{Binding IsPage1}">
+                <Border Padding="20" CornerRadius="10"
+                        Background="White" BorderBrush="#22000000" BorderThickness="1">
+                    <StackPanel Spacing="14" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="780">
+                        <TextBlock TextAlignment="Center" FontSize="12" Foreground="#66000000"
+                                   Text="МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ&#10;Федеральное государственное автономное образовательное учреждение высшего образования&#10;«Московский политехнический университет»&#10;(Московский Политех)"/>
+
+                        <TextBlock TextAlignment="Center" FontSize="18" FontWeight="Bold" Foreground="#1E66FF"
+                                   Text="КУРСОВОЙ ПРОЕКТ"/>
+
+                        <TextBlock TextAlignment="Center" FontSize="13"
+                                   Text="По дисциплине: Основы программирования"/>
+
+                        <TextBlock TextAlignment="Center" FontSize="14" FontWeight="SemiBold" Foreground="#1E66FF"
+                                   Text="ТЕМА"/>
+
+                        <TextBlock TextAlignment="Center" FontSize="13"
+                                   Text="«Разработка программного приложения для параллельного просмотра цифровой и графической информации»"/>
+
+                        <Grid ColumnDefinitions="*,*" Margin="0,20,0,0">
+                            <StackPanel Grid.Column="0" />
+                            <StackPanel Grid.Column="1" Spacing="6">
+                                <TextBlock FontSize="12" Text="Выполнил:"/>
+                                <TextBlock FontSize="12" FontWeight="SemiBold" Text="Коноплёв Арсений Павлович"/>
+                                <TextBlock FontSize="12" Text="Студент группы 251-361"/>
+                                <TextBlock FontSize="12" Margin="0,10,0,0" Text="Проверил:"/>
+                                <TextBlock FontSize="12" FontWeight="SemiBold" Text="Киреева Галина Ивановна"/>
+                                <TextBlock FontSize="12" Text="к.т.н., доцент"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock TextAlignment="Center" FontSize="12" Text="Москва, 2025"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Экран 2: текст задания/исследование -->
+            <Grid IsVisible="{Binding IsPage2}">
+                <StackPanel Spacing="14">
+                    <Border Padding="14" CornerRadius="10"
+                            Background="White" BorderBrush="#22000000" BorderThickness="1">
+                        <StackPanel Spacing="10">
+                            <TextBlock FontSize="16" FontWeight="Bold" Foreground="#1E66FF"
+                                       Text="Задание на курсовой проект"/>
+                            <TextBlock TextWrapping="Wrap" FontSize="13"
+                                       Text="Необходимо разработать графическое настольное приложение на языке C# с использованием платформы .NET 9 и Avalonia UI, позволяющее вычислять значения кусочно заданной функции на заданном интервале. Полученные расчёты должны быть отражены как в виде таблицы, так и в виде графика. При любом изменении параметров выполняется пересчёт и график обновляется автоматически."/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Padding="14" CornerRadius="10"
+                            Background="White" BorderBrush="#22000000" BorderThickness="1">
+                        <Grid ColumnDefinitions="340,*" ColumnSpacing="16">
+                            <StackPanel Grid.Column="0" Spacing="10">
+                                <TextBlock FontSize="16" FontWeight="Bold" Foreground="#1E66FF"
+                                           Text="Исследуемая функция"/>
+                                <Border Padding="10" CornerRadius="8" Background="#0F000000" BorderBrush="#22000000" BorderThickness="1">
+                                    <TextBlock FontFamily="Menlo" FontSize="13" TextWrapping="Wrap"
+                                               Text="f(x) = {&#10;   sqrt(-x),       x &lt; -1&#10;   exp(-1/x),   -1 ≤ x &lt; 1&#10;   tan(x),       x ≥ 1&#10;}"/>
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Spacing="8">
+                                <TextBlock FontSize="16" FontWeight="Bold" Text="Особенности функции:"/>
+                                <TextBlock TextWrapping="Wrap" FontSize="13"
+                                           Text="- при x = 0 выражение exp(-1/x) не определено ⇒ NaN&#10;- tan(x) имеет вертикальные асимптоты в точках x = π/2 + k·π&#10;- на графике линии нельзя соединять через разрывы (NaN/∞/асимптоты)"/>
+                                <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#66000000"
+                                           Text="На следующем экране: таблица значений и график строятся параллельно."/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <!-- Экран 3: основной -->
+            <Grid IsVisible="{Binding IsPage3}" ColumnDefinitions="450,*" ColumnSpacing="14">
+                <Border Grid.Column="0" Padding="12" CornerRadius="10"
+                        Background="White" BorderBrush="#22000000" BorderThickness="1">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="12" MinWidth="300">
+                            <TextBlock FontSize="14" FontWeight="Bold" Text="Исследуемая функция"/>
+                            <Border Padding="10" CornerRadius="8" Background="#0F000000" BorderBrush="#22000000" BorderThickness="1">
+                                <TextBlock FontFamily="Menlo" FontSize="12" TextWrapping="Wrap"
+                                           Text="f(x) = {&#10;   sqrt(-x),       x &lt; -1&#10;   exp(-1/x),   -1 ≤ x &lt; 1&#10;   tan(x),       x ≥ 1&#10;}"/>
+                            </Border>
+
+                            <TextBlock FontSize="14" FontWeight="Bold" Text="Таблица значений"/>
+                            <Border CornerRadius="8" Background="#0F000000" BorderBrush="#22000000" BorderThickness="1">
+                                <DataGrid DataContext="{Binding Function}"
+                                          ItemsSource="{Binding Samples}"
+                                          AutoGenerateColumns="False"
+                                          CanUserSortColumns="True"
+                                          IsReadOnly="True"
+                                          MinHeight="400"
+                                          MaxHeight="600"
+                                          GridLinesVisibility="All"
+                                          HeadersVisibility="Column">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="x" Binding="{Binding X, StringFormat='{}{0:F1}'}" Width="*"/>
+                                        <DataGridTextColumn Header="f(x)" Binding="{Binding YText}" Width="*"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Border>
+
+                            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
+                                <Button Content="Алгоритм" Command="{Binding DataContext.NextCommand, ElementName=Root}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <Border Grid.Column="1" Padding="12" CornerRadius="10"
+                        Background="White" BorderBrush="#22000000" BorderThickness="1">
+                    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="8">
+                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TextBlock Grid.Column="0" FontSize="14" FontWeight="Bold" Text="График функции"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" DataContext="{Binding Function}">
+                                <Button Content="−" Width="32" Height="28" Command="{Binding ZoomOutCommand}" ToolTip.Tip="Отдалить (Zoom Out)"/>
+                                <Button Content="+" Width="32" Height="28" Command="{Binding ZoomInCommand}" ToolTip.Tip="Приблизить (Zoom In)"/>
+                            </StackPanel>
+                        </Grid>
+                        <controls:FunctionPlot Grid.Row="1"
+                                               MinHeight="320"
+                                               Margin="0,4,0,4"
+                                               DataContext="{Binding Function}"
+                                               Segments="{Binding GraphSegments}"
+                                               XMin="{Binding XFrom, Mode=TwoWay}" XMax="{Binding XTo, Mode=TwoWay}"
+                                               YMin="{Binding YFrom, Mode=TwoWay}" YMax="{Binding YTo, Mode=TwoWay}"/>
+                        <TextBlock Grid.Row="2" FontSize="12" Foreground="#66000000" TextWrapping="Wrap"
+                                   Text="Линия автоматически прерывается, если попадается NaN/∞ или резкий скачок (асимптота tan). Перетаскивание мышью для перемещения, кнопки +/- для масштабирования."/>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Экран 4: placeholder под картинку -->
+            <Grid IsVisible="{Binding IsPage4}">
+                <Border Padding="16" CornerRadius="10"
+                        Background="White" BorderBrush="#22000000" BorderThickness="1">
+                    <StackPanel Spacing="12" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock TextAlignment="Center" FontSize="14" FontWeight="Bold"
+                                   Text="Блок-схема вычислительного процесса"/>
+                        <Border Padding="20" CornerRadius="10" Background="#0F000000" BorderBrush="#22000000" BorderThickness="1">
+                            <TextBlock TextAlignment="Center" FontSize="12" Foreground="#66000000"
+                                       Text="Здесь будет изображение блок-схемы (png/svg).&#10;Пока вместо схемы — placeholder."/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Нижняя панель кнопок как в примере -->
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="0,12,0,0">
+            <Button Grid.Column="0"
+                    IsVisible="{Binding CanGoBack}"
+                    Content="{Binding BackCaption}"
+                    Command="{Binding BackCommand}"
+                    MinWidth="120"/>
+
+            <Button Grid.Column="2"
+                    Content="{Binding NextCaption}"
+                    Command="{Binding NextCommand}"
+                    IsEnabled="{Binding CanGoNext}"
+                    MinWidth="140"
+                    HorizontalAlignment="Right"/>
+        </Grid>
+    </Grid>
+</Window>
