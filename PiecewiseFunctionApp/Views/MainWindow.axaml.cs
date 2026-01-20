@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using PiecewiseFunctionApp.ViewModels;
 
 namespace PiecewiseFunctionApp.Views;
 

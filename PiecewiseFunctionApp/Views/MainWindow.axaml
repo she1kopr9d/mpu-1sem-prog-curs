@@ -3,23 +3,25 @@
         xmlns:vm="using:PiecewiseFunctionApp.ViewModels"
         xmlns:controls="using:PiecewiseFunctionApp.Controls"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:local="using:PiecewiseFunctionApp.Converters"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="650"
         x:Class="PiecewiseFunctionApp.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         x:Name="Root"
         Icon="/Assets/avalonia-logo.ico"
-        Title="Курсовая работа. Коноплёв А.П. 251-361">
+        Title="Курсовая работа. Коноплев А.П. 251-361">
+    
+    <Window.Resources>
+        <local:AlternatingRowConverter x:Key="AlternatingRowConverter"/>
+    </Window.Resources>
 
     <Design.DataContext>
         <vm:MainWindowViewModel/>
     </Design.DataContext>
 
     <Grid RowDefinitions="*,Auto" Margin="14">
-
-        <!-- 4 экрана (без TabControl): показываем нужную панель по PageIndex -->
         <Grid>
-            <!-- Экран 1: титульный -->
             <Grid IsVisible="{Binding IsPage1}">
                 <Border Padding="20" CornerRadius="10"
                         Background="White" BorderBrush="#22000000" BorderThickness="1">
@@ -43,7 +45,7 @@
                             <StackPanel Grid.Column="0" />
                             <StackPanel Grid.Column="1" Spacing="6">
                                 <TextBlock FontSize="12" Text="Выполнил:"/>
-                                <TextBlock FontSize="12" FontWeight="SemiBold" Text="Коноплёв Арсений Павлович"/>
+                                <TextBlock FontSize="12" FontWeight="SemiBold" Text="Коноплев Арсений Павлович"/>
                                 <TextBlock FontSize="12" Text="Студент группы 251-361"/>
                                 <TextBlock FontSize="12" Margin="0,10,0,0" Text="Проверил:"/>
                                 <TextBlock FontSize="12" FontWeight="SemiBold" Text="Киреева Галина Ивановна"/>
@@ -51,12 +53,10 @@
                             </StackPanel>
                         </Grid>
 
-                        <TextBlock TextAlignment="Center" FontSize="12" Text="Москва, 2025"/>
+                        <TextBlock TextAlignment="Center" FontSize="12" Text="Москва, 2026"/>
                     </StackPanel>
                 </Border>
             </Grid>
-
-            <!-- Экран 2: текст задания/исследование -->
             <Grid IsVisible="{Binding IsPage2}">
                 <StackPanel Spacing="14">
                     <Border Padding="14" CornerRadius="10"
@@ -75,9 +75,10 @@
                             <StackPanel Grid.Column="0" Spacing="10">
                                 <TextBlock FontSize="16" FontWeight="Bold" Foreground="#1E66FF"
                                            Text="Исследуемая функция"/>
-                                <Border Padding="10" CornerRadius="8" Background="#0F000000" BorderBrush="#22000000" BorderThickness="1">
-                                    <TextBlock FontFamily="Menlo" FontSize="13" TextWrapping="Wrap"
-                                               Text="f(x) = {&#10;   sqrt(-x),       x &lt; -1&#10;   exp(-1/x),   -1 ≤ x &lt; 1&#10;   tan(x),       x ≥ 1&#10;}"/>
+                                <Border Padding="1" CornerRadius="8" Background="#00000000" BorderBrush="#22000000" BorderThickness="1">
+                                    <Image Source="avares://PiecewiseFunctionApp/Assets/formula.jpg"
+                                        Width="300"
+                                        Stretch="Uniform"/>
                                 </Border>
                             </StackPanel>
 
@@ -92,42 +93,67 @@
                     </Border>
                 </StackPanel>
             </Grid>
-
-            <!-- Экран 3: основной -->
             <Grid IsVisible="{Binding IsPage3}" ColumnDefinitions="450,*" ColumnSpacing="14">
                 <Border Grid.Column="0" Padding="12" CornerRadius="10"
                         Background="White" BorderBrush="#22000000" BorderThickness="1">
-                    <ScrollViewer VerticalScrollBarVisibility="Auto">
-                        <StackPanel Spacing="12" MinWidth="300">
-                            <TextBlock FontSize="14" FontWeight="Bold" Text="Исследуемая функция"/>
-                            <Border Padding="10" CornerRadius="8" Background="#0F000000" BorderBrush="#22000000" BorderThickness="1">
-                                <TextBlock FontFamily="Menlo" FontSize="12" TextWrapping="Wrap"
-                                           Text="f(x) = {&#10;   sqrt(-x),       x &lt; -1&#10;   exp(-1/x),   -1 ≤ x &lt; 1&#10;   tan(x),       x ≥ 1&#10;}"/>
-                            </Border>
+                    <StackPanel Spacing="12" MinWidth="300">
+                        <TextBlock FontSize="14" FontWeight="Bold" Text="Исследуемая функция"/>
+                        <Border Padding="1" CornerRadius="8" Background="#00000000" BorderBrush="#22000000" BorderThickness="1">
+                            <Image Source="avares://PiecewiseFunctionApp/Assets/formula.jpg"
+                                Width="300"
+                                Stretch="Uniform"/>
+                        </Border>
 
-                            <TextBlock FontSize="14" FontWeight="Bold" Text="Таблица значений"/>
-                            <Border CornerRadius="8" Background="#0F000000" BorderBrush="#22000000" BorderThickness="1">
-                                <DataGrid DataContext="{Binding Function}"
-                                          ItemsSource="{Binding Samples}"
-                                          AutoGenerateColumns="False"
-                                          CanUserSortColumns="True"
-                                          IsReadOnly="True"
-                                          MinHeight="400"
-                                          MaxHeight="600"
-                                          GridLinesVisibility="All"
-                                          HeadersVisibility="Column">
-                                    <DataGrid.Columns>
-                                        <DataGridTextColumn Header="x" Binding="{Binding X, StringFormat='{}{0:F1}'}" Width="*"/>
-                                        <DataGridTextColumn Header="f(x)" Binding="{Binding YText}" Width="*"/>
-                                    </DataGrid.Columns>
-                                </DataGrid>
-                            </Border>
+                        <TextBlock FontSize="14" FontWeight="Bold" Text="Таблица значений"/>
+                        <Border CornerRadius="8" Background="#1F000000" BorderBrush="#22000000" BorderThickness="1" Padding="8" MinHeight="200">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Height="300">
+                                    <StackPanel>
+                                        <Border Background="#FFDDDDDD" Padding="4">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="2*" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="x" FontWeight="Bold" Grid.Column="0"/>
+                                                <TextBlock Text="f(x)" FontWeight="Bold" Grid.Column="1"/>
+                                            </Grid>
+                                        </Border>
+                                        <ItemsControl ItemsSource="{Binding Samples}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Padding="4" Background="{Binding Converter={StaticResource AlternatingRowConverter}}">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="2*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Text="{Binding X}" Grid.Column="0"/>
+                                                            <TextBlock Text="{Binding YText}" Grid.Column="1"/>
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </ScrollViewer>
+                                <TextBlock 
+                                    Grid.Row="1" 
+                                    Text="{Binding Samples.Count, StringFormat='Элементов: {0}'}" 
+                                    HorizontalAlignment="Right" 
+                                    Margin="0,4,0,0"
+                                    FontWeight="Bold"/>
+                            </Grid>
+                        </Border>
 
-                            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
-                                <Button Content="Алгоритм" Command="{Binding DataContext.NextCommand, ElementName=Root}"/>
-                            </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
+                            <Button Content="Алгоритм" Command="{Binding DataContext.NextCommand, ElementName=Root}"/>
                         </StackPanel>
-                    </ScrollViewer>
+                    </StackPanel>
                 </Border>
 
                 <Border Grid.Column="1" Padding="12" CornerRadius="10"
@@ -140,36 +166,36 @@
                                 <Button Content="+" Width="32" Height="28" Command="{Binding ZoomInCommand}" ToolTip.Tip="Приблизить (Zoom In)"/>
                             </StackPanel>
                         </Grid>
-                        <controls:FunctionPlot Grid.Row="1"
-                                               MinHeight="320"
-                                               Margin="0,4,0,4"
-                                               DataContext="{Binding Function}"
-                                               Segments="{Binding GraphSegments}"
-                                               XMin="{Binding XFrom, Mode=TwoWay}" XMax="{Binding XTo, Mode=TwoWay}"
-                                               YMin="{Binding YFrom, Mode=TwoWay}" YMax="{Binding YTo, Mode=TwoWay}"/>
+                        <controls:FunctionPlot  Grid.Row="1"
+                                                MinHeight="320"
+                                                Margin="0,4,0,4"
+                                                DataContext="{Binding Function}"
+                                                Segments="{Binding GraphSegments}"
+                                                Asymptotes="{Binding Asymptotes}"
+                                                XMin="{Binding XFrom, Mode=TwoWay}" 
+                                                XMax="{Binding XTo, Mode=TwoWay}"
+                                                YMin="{Binding YFrom, Mode=TwoWay}" 
+                                                YMax="{Binding YTo, Mode=TwoWay}"/>
                         <TextBlock Grid.Row="2" FontSize="12" Foreground="#66000000" TextWrapping="Wrap"
                                    Text="Линия автоматически прерывается, если попадается NaN/∞ или резкий скачок (асимптота tan). Перетаскивание мышью для перемещения, кнопки +/- для масштабирования."/>
                     </Grid>
                 </Border>
             </Grid>
-
-            <!-- Экран 4: placeholder под картинку -->
             <Grid IsVisible="{Binding IsPage4}">
                 <Border Padding="16" CornerRadius="10"
                         Background="White" BorderBrush="#22000000" BorderThickness="1">
                     <StackPanel Spacing="12" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <TextBlock TextAlignment="Center" FontSize="14" FontWeight="Bold"
                                    Text="Блок-схема вычислительного процесса"/>
-                        <Border Padding="20" CornerRadius="10" Background="#0F000000" BorderBrush="#22000000" BorderThickness="1">
-                            <TextBlock TextAlignment="Center" FontSize="12" Foreground="#66000000"
-                                       Text="Здесь будет изображение блок-схемы (png/svg).&#10;Пока вместо схемы — placeholder."/>
+                        <Border Padding="20" CornerRadius="10" Background="#00000000" BorderBrush="#22000000" BorderThickness="1">
+                            <Image Source="avares://PiecewiseFunctionApp/Assets/diagrama.png"
+                                        Width="800"
+                                        Stretch="Uniform"/>
                         </Border>
                     </StackPanel>
                 </Border>
             </Grid>
         </Grid>
-
-        <!-- Нижняя панель кнопок как в примере -->
         <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="0,12,0,0">
             <Button Grid.Column="0"
                     IsVisible="{Binding CanGoBack}"

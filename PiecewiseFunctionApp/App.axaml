@@ -3,8 +3,6 @@
              x:Class="PiecewiseFunctionApp.App"
              xmlns:local="using:PiecewiseFunctionApp"
              RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
-
     <Application.DataTemplates>
         <local:ViewLocator/>
     </Application.DataTemplates>

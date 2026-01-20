@@ -1,20 +1,18 @@
 using Avalonia;
 using System.Collections.Generic;
+using Avalonia.Media;
 
 namespace PiecewiseFunctionApp.Models;
 
-/// <summary>
-/// Один непрерывный фрагмент графика (между разрывами).
-/// Мы будем рисовать каждый фрагмент отдельно, чтобы не соединять линии через асимптоты/NaN.
-/// </summary>
-public sealed class GraphSegment
+public class GraphSegment
 {
-    public GraphSegment(IReadOnlyList<Point> points)
+    public IReadOnlyList<Point> Points { get; }
+    public IBrush Color { get; }
+
+    public GraphSegment(IReadOnlyList<Point> points, IBrush color)
     {
         Points = points;
+        Color = color;
     }
-
-    public IReadOnlyList<Point> Points { get; }
 }
-
 

@@ -1,23 +1,21 @@
 namespace PiecewiseFunctionApp.Models;
 
-/// <summary>
-/// Одна строка таблицы значений.
-/// В учебных проектах удобно хранить и "сырой" double, и текст для вывода.
-/// </summary>
 public sealed class FunctionSampleRow
 {
-    public double X { get; init; }
-    public double? Y { get; init; }
+    public string X { get; }
+    public double? Y { get; }
 
-    /// <summary>
-    /// Текст для таблицы: число или "NaN"/"∞".
-    /// </summary>
-    public string YText { get; init; } = "";
+    public string YText { get; } = string.Empty;
 
-    /// <summary>
-    /// Короткое объяснение, почему значение отсутствует (если отсутствует).
-    /// </summary>
-    public string Note { get; init; } = "";
+    public string Note { get; } = string.Empty;
+
+    public FunctionSampleRow(double x, double? y, string yText, string note)
+    {
+        X = x.ToString("F1");
+        Y = y;
+        YText = yText ?? "NaN";
+        Note = note;
+    }
 }
 
 

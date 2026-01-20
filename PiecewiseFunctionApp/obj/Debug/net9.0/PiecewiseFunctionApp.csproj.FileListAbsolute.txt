@@ -1,10 +1,3 @@
-/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/PiecewiseFunctionApp.csproj.AssemblyReference.cache
-/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/Avalonia/Resources.Inputs.cache
-/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/Avalonia/resources
-/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/PiecewiseFunctionApp.GeneratedMSBuildEditorConfig.editorconfig
-/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/PiecewiseFunctionApp.AssemblyInfoInputs.cache
-/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/PiecewiseFunctionApp.AssemblyInfo.cs
-/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/PiecewiseFunctionApp.csproj.CoreCompileInputs.cache
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/bin/Debug/net9.0/PiecewiseFunctionApp
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/bin/Debug/net9.0/PiecewiseFunctionApp.deps.json
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/bin/Debug/net9.0/PiecewiseFunctionApp.runtimeconfig.json
@@ -22,6 +15,7 @@
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/bin/Debug/net9.0/Avalonia.Vulkan.dll
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/bin/Debug/net9.0/Avalonia.dll
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/bin/Debug/net9.0/Avalonia.Controls.ColorPicker.dll
+/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/bin/Debug/net9.0/Avalonia.Controls.DataGrid.dll
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/bin/Debug/net9.0/Avalonia.Desktop.dll
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/bin/Debug/net9.0/Avalonia.Diagnostics.dll
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/bin/Debug/net9.0/Avalonia.Fonts.Inter.dll
@@ -66,10 +60,17 @@
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/bin/Debug/net9.0/runtimes/win-arm64/native/libSkiaSharp.dll
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/bin/Debug/net9.0/runtimes/win-x64/native/libSkiaSharp.dll
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/bin/Debug/net9.0/runtimes/win-x86/native/libSkiaSharp.dll
+/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/PiecewiseFunctionApp.csproj.AssemblyReference.cache
+/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/Avalonia/Resources.Inputs.cache
+/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/Avalonia/resources
+/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/PiecewiseFunctionApp.GeneratedMSBuildEditorConfig.editorconfig
+/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/PiecewiseFunctionApp.AssemblyInfoInputs.cache
+/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/PiecewiseFunctionApp.AssemblyInfo.cs
+/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/PiecewiseFunctionApp.csproj.CoreCompileInputs.cache
+/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/PiecewiseFunctionApp.sourcelink.json
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/Piecewis.6E764B18.Up2Date
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/PiecewiseFunctionApp.dll
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/refint/PiecewiseFunctionApp.dll
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/PiecewiseFunctionApp.pdb
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/PiecewiseFunctionApp.genruntimeconfig.cache
 /Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/obj/Debug/net9.0/ref/PiecewiseFunctionApp.dll
-/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/bin/Debug/net9.0/Avalonia.Controls.DataGrid.dll

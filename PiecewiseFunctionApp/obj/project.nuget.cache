@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "YjNDODSFMHY=",
+  "dgSpecHash": "D0etla43KPM=",
   "success": true,
   "projectFilePath": "/Users/shelldev/Университет/курсовая по проге/PiecewiseFunctionApp/PiecewiseFunctionApp.csproj",
   "expectedPackageFiles": [
@@ -20,7 +20,7 @@
     "/Users/shelldev/.nuget/packages/avalonia.themes.simple/11.3.11/avalonia.themes.simple.11.3.11.nupkg.sha512",
     "/Users/shelldev/.nuget/packages/avalonia.win32/11.3.11/avalonia.win32.11.3.11.nupkg.sha512",
     "/Users/shelldev/.nuget/packages/avalonia.x11/11.3.11/avalonia.x11.11.3.11.nupkg.sha512",
-    "/Users/shelldev/.nuget/packages/communitytoolkit.mvvm/8.2.1/communitytoolkit.mvvm.8.2.1.nupkg.sha512",
+    "/Users/shelldev/.nuget/packages/communitytoolkit.mvvm/8.4.0/communitytoolkit.mvvm.8.4.0.nupkg.sha512",
     "/Users/shelldev/.nuget/packages/harfbuzzsharp/8.3.1.1/harfbuzzsharp.8.3.1.1.nupkg.sha512",
     "/Users/shelldev/.nuget/packages/harfbuzzsharp.nativeassets.linux/8.3.1.1/harfbuzzsharp.nativeassets.linux.8.3.1.1.nupkg.sha512",
     "/Users/shelldev/.nuget/packages/harfbuzzsharp.nativeassets.macos/8.3.1.1/harfbuzzsharp.nativeassets.macos.8.3.1.1.nupkg.sha512",
